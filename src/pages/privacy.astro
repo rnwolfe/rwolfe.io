@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import GlassPanel from '../components/ui/GlassPanel.astro';
+---
+
+<Layout title="Privacy | Ryan Wolfe" description="Privacy policy for the personal tools I run that sign in with Google.">
+  <div class="max-w-3xl mx-auto py-6 md:py-12">
+    <GlassPanel class="p-8 md:p-12">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Privacy</h1>
+      <p class="text-zinc-600 dark:text-zinc-400 text-lg leading-relaxed mb-8">
+        This policy covers the personal tools I run that sign in with Google. The main one is a backup tool that stores
+        encrypted backups of my own computers in my own Google Drive.
+      </p>
+
+      <div class="space-y-6 text-zinc-700 dark:text-zinc-300 leading-relaxed">
+        <div>
+          <h2 class="text-xl font-semibold mb-2">Who uses these tools</h2>
+          <p>Only me. They are not offered to the public and nobody else can sign in to them.</p>
+        </div>
+        <div>
+          <h2 class="text-xl font-semibold mb-2">What they can access</h2>
+          <p>
+            Only the files they create themselves in my Google Drive (Google's <code>drive.file</code> permission). They
+            cannot see or change anything else in the Drive.
+          </p>
+        </div>
+        <div>
+          <h2 class="text-xl font-semibold mb-2">What is collected</h2>
+          <p>Nothing about anyone else. The tools have no analytics and no tracking.</p>
+        </div>
+        <div>
+          <h2 class="text-xl font-semibold mb-2">Sharing</h2>
+          <p>
+            The data is not sold, shared or used for advertising. Backups are encrypted on my computers before they are
+            uploaded.
+          </p>
+        </div>
+        <div>
+          <h2 class="text-xl font-semibold mb-2">Removing access</h2>
+          <p>
+            Access can be revoked at any time from the Google Account permissions page. Deleting the backup folder in
+            Drive deletes the data.
+          </p>
+        </div>
+        <div>
+          <h2 class="text-xl font-semibold mb-2">Questions</h2>
+          <p>See the <a href="/contact" class="underline">contact page</a>.</p>
+        </div>
+        <p class="text-sm text-zinc-500">Last updated 20 December 2026.</p>
+      </div>
+    </GlassPanel>
+  </div>
+</Layout>
