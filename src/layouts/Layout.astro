@@ -4,10 +4,15 @@ import Analytics from '@vercel/analytics/astro';
 import NoiseOverlay from '../components/ui/NoiseOverlay.astro';
 import Navbar from '../components/navigation/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { SITE_TITLE } from '../consts';
 import '../styles/global.css';
 
 const { title, description } = Astro.props;
-const ogImage = Astro.props.ogImage || (Astro.url.pathname !== '/' ? `/og${Astro.url.pathname.replace(/\/$/, '')}.png` : '/og/home.png');
+const path = Astro.url.pathname.replace(/\/$/, '');
+// Only these routes have a generated card (see src/pages/og/[...slug].png.ts); the rest share the home card.
+const hasOwnCard = path === '/work' || /^\/(blog|notes|projects)\/./.test(path);
+const ogImage = Astro.props.ogImage || (hasOwnCard ? `/og${path}.png` : '/og/home.png');
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <html lang="en" class="scroll-smooth">
@@ -19,6 +24,8 @@ const ogImage = Astro.props.ogImage || (Astro.url.pathname !== '/' ? `/og${Astro
       href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap"
       rel="stylesheet"
     />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={new URL('rss.xml', Astro.site)} />
     <title>{title}</title>
     <meta name="description" content={description || "Personal website of Ryan Wolfe"} />
     <meta property="og:title" content={title} />
